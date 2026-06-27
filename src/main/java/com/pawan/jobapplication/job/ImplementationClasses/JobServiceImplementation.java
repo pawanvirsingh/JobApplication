@@ -2,67 +2,90 @@ package com.pawan.jobapplication.job.ImplementationClasses;
 
 import com.pawan.jobapplication.JobService;
 import com.pawan.jobapplication.job.Job;
+import com.pawan.jobapplication.job.JobRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Optional;
 
 
 @Service
 public class JobServiceImplementation implements JobService {
-    private List<Job> jobs = new ArrayList<Job>();
+//    private List<Job> jobs = new ArrayList<Job>();
+    JobRepository jobRepository ;
+    public JobServiceImplementation(JobRepository jobRepository) {
+        this.jobRepository = jobRepository;
+    }
+
     private Long nextId = 1l;
 
 
     @Override
     public String createJobs(Job job) {
-        job.setId(nextId++);
-        jobs.add(job);
+//        job.setId(nextId++);
+       jobRepository.save(job);
         return "Added";
     }
 
     @Override
     public List<Job> findAll() {
-        return jobs;
+        return jobRepository.findAll();
     }
 
     @Override
     public Job getJobById(Long id) {
-        System.out.println("I am Job "+ id);
-        for (Job job : jobs) {
-            System.out.println(job);
-            if (job.getId().equals(id)) {
-                return job;
-            }
-        }
-        return null;
+
+        return jobRepository.findById(id).orElse(null);
+//        System.out.println("I am Job "+ id);
+//        for (Job job : jobs) {
+////            System.out.println(job);
+//            if (job.getId().equals(id)) {
+//                return job;
+//            }
+//        }
+//        return null;
     }
 
     @Override
     public boolean updateJob(Long id, Job updateJob) {
-        for (Job job : jobs) {
-            if (job.getId().equals(id)) {
+        Optional<Job> optionalJob = jobRepository.findById(id);
+
+            if (optionalJob.isPresent()) {
+                Job job = optionalJob.get();
+                job.setTitle(updateJob.getTitle());
                 job.setDescription(updateJob.getDescription());
                 job.setMaxSalary(updateJob.getMaxSalary());
-
+                job.setMinSalary(updateJob.getMinSalary());
+                job.setLocation(updateJob.getLocation());
+                jobRepository.save(job);
                 return true;
             }
-        }
+
         return false;
     }
 
     @Override
     public boolean deleteJobbyId(Long id) {
-        Iterator<Job> iterator = jobs.iterator();
-        while (iterator.hasNext()) {
-            Job job = iterator.next();
-            if (job.getId().equals(id)) {
-                iterator.remove();
-                return true;
-            }
-
+        try {
+            jobRepository.deleteById(id);
         }
-        return false;
-    }
+       catch (Exception e) {
+            return false;
+
+       }
+        return true;}
 }
+//        Iterator<Job> iterator = jobs.iterator();
+//        while (iterator.hasNext()) {
+//            Job job = iterator.next();
+//            if (job.getId().equals(id)) {
+//                iterator.remove();
+//                return true;
+//            }
+//
+//        }
+//        return false;
+//    }
+//}

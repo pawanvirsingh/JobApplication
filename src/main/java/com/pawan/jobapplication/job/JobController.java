@@ -34,14 +34,10 @@ public class JobController {
     public Job findById(@PathVariable long id){
         System.out.println("This is Id for Input"+  id);
         Job result  = jobService.getJobById(id) ;
+        System.out.println("This is Id for Result"+  result);
         if (result != null)
            {return result;}
         return null;
-        //return new Job(id:1L, title:"Test", description : "we" minSalary:"299"; maxSalary:"100"; location: "we" );
-
-
-//        return new Job( id:1L; title:"Test"; description :"we"; minSalary:"299"; maxSalary:"100"; location: "we" ) ;
-
     }
 
     @PutMapping("/job/{id}")
