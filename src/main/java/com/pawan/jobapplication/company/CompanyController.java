@@ -29,14 +29,19 @@ public class CompanyController {
     }
 
    @PostMapping
-   public void createCompany(@RequestBody Company company) {
-        companyService.createCompany(company);
-        return;
+   public ResponseEntity<Company> createCompany(@RequestBody Company company) {
+        Company createdCompany = companyService.createCompany(company);
+        return ResponseEntity.status(HttpStatus.CREATED).body(createdCompany);
    }
 
    @PutMapping("/{id}")
-    public Boolean updateCompany(@RequestBody Company company, @PathVariable Long id) {
-        return companyService.updateCompany(company, id);
+    public ResponseEntity<Boolean> updateCompany(@RequestBody Company company, @PathVariable Long id) {
+        Boolean updatedCompany = companyService.updateCompany(company, id);
+        if (updatedCompany != null) {
+            return ResponseEntity.ok(updatedCompany);
+        } else {
+            return ResponseEntity.notFound().build();
+        }
    }
 
    @DeleteMapping("/{id}")

@@ -3,6 +3,7 @@ import java.util.List;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.pawan.jobapplication.job.Job;
+import com.pawan.jobapplication.review.Review;
 import jakarta.persistence.*;
 
 
@@ -17,6 +18,15 @@ public class Company {
     @OneToMany(mappedBy = "company", cascade = CascadeType.REMOVE)
     @JsonIgnore
     private List<Job> jobs;
+
+
+    @OneToMany(
+            mappedBy = "company",
+            cascade = CascadeType.ALL,
+            orphanRemoval = true
+    )
+    @JsonIgnore
+    private  List<Review> reviews;
 
     public Company() {
     }
